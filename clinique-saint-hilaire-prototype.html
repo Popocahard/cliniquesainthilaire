@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Préparer mon hospitalisation — Clinique Saint-Hilaire</title>
+<style>
+  :root {
+    --blue-deep: #1A3A5C;
+    --blue-mid: #2563A8;
+    --blue-light: #EBF3FC;
+    --blue-accent: #3B8BD4;
+    --teal: #0D9488;
+    --teal-light: #E6FAF8;
+    --green: #16A34A;
+    --green-light: #DCFCE7;
+    --amber: #D97706;
+    --amber-light: #FEF3C7;
+    --red: #DC2626;
+    --red-light: #FEE2E2;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-400: #94A3B8;
+    --gray-600: #475569;
+    --gray-800: #1E293B;
+    --white: #FFFFFF;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.1);
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--gray-50); color: var(--gray-800); line-height: 1.6; font-size: 16px; }
+
+  /* NAV */
+  nav { background: var(--white); border-bottom: 1px solid var(--gray-200); position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-badge { width: 36px; height: 36px; border-radius: 10px; background: var(--blue-deep); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+  .nav-logo span { font-weight: 600; font-size: 15px; color: var(--blue-deep); }
+  .nav-logo small { display: block; font-size: 11px; color: var(--gray-400); font-weight: 400; }
+  .nav-cta { background: var(--blue-mid); color: white; border: none; border-radius: var(--radius-sm); padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.15s; text-decoration: none; display: inline-block; }
+  .nav-cta:hover { background: var(--blue-deep); }
+
+  /* MODE BAR */
+  .mode-bar { background: var(--blue-deep); padding: 10px 24px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .mode-bar span { color: rgba(255,255,255,0.7); font-size: 13px; }
+  .mode-toggle { display: flex; background: rgba(255,255,255,0.12); border-radius: 50px; padding: 3px; gap: 2px; }
+  .mode-btn { border: none; background: transparent; color: rgba(255,255,255,0.7); padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+  .mode-btn.active { background: white; color: var(--blue-deep); font-weight: 600; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--blue-deep) 0%, #1e4d8c 60%, var(--blue-mid) 100%); padding: 56px 24px 60px; text-align: center; color: white; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 50px; padding: 6px 14px; font-size: 12px; font-weight: 500; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(22px, 4vw, 36px); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.82); max-width: 560px; margin: 0 auto 32px; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: white; color: var(--blue-deep); border: none; border-radius: var(--radius-sm); padding: 14px 28px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+  .btn-secondary { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: white; border-radius: var(--radius-sm); padding: 14px 28px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.25); }
+
+  /* STEPPER */
+  .stepper-bar { background: white; border-bottom: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); }
+  .stepper { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
+  .stepper::-webkit-scrollbar { display: none; }
+  .step { display: flex; align-items: center; gap: 10px; padding: 14px 20px; white-space: nowrap; border-bottom: 3px solid transparent; cursor: pointer; transition: all 0.2s; color: var(--gray-400); font-size: 14px; font-weight: 500; flex-shrink: 0; }
+  .step.active { color: var(--blue-mid); border-bottom-color: var(--blue-mid); }
+  .step.done { color: var(--green); }
+  .step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--gray-200); color: var(--gray-400); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+  .step.active .step-num { background: var(--blue-mid); color: white; }
+  .step.done .step-num { background: var(--green); color: white; }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* PROGRESS */
+  .progress-wrap { background: var(--gray-200); border-radius: 50px; height: 5px; margin-bottom: 28px; overflow: hidden; }
+  .progress-bar { height: 5px; background: var(--blue-mid); border-radius: 50px; transition: width 0.4s ease; }
+
+  /* SECTION CARD */
+  .section-card { background: white; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 20px; overflow: hidden; }
+  .section-header { padding: 24px 28px 20px; border-bottom: 1px solid var(--gray-100); display: flex; align-items: flex-start; gap: 14px; }
+  .section-icon { width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .section-icon.blue { background: var(--blue-light); }
+  .section-icon.teal { background: var(--teal-light); }
+  .section-icon.amber { background: var(--amber-light); }
+  .section-icon.green { background: var(--green-light); }
+  .section-title { font-size: 19px; font-weight: 700; color: var(--blue-deep); margin-bottom: 3px; }
+  .section-subtitle { font-size: 13px; color: var(--gray-600); }
+  .section-body { padding: 24px 28px; }
+
+  /* HOSPI TYPE SELECTOR */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  @media (max-width: 580px) { .type-grid { grid-template-columns: 1fr; } }
+  .type-card { border: 2px solid var(--gray-200); border-radius: var(--radius); padding: 22px; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+  .type-card:hover { border-color: var(--blue-mid); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .type-card.selected { border-color: var(--blue-mid); background: var(--blue-light); }
+  .type-card.selected::after { content: '✓'; position: absolute; top: 12px; right: 14px; width: 22px; height: 22px; background: var(--blue-mid); color: white; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .type-card-icon { font-size: 30px; margin-bottom: 10px; }
+  .type-card-title { font-size: 16px; font-weight: 700; color: var(--blue-deep); margin-bottom: 6px; }
+  .type-card-desc { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+  .type-card-tag { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+  .tag-blue { background: var(--blue-light); color: var(--blue-deep); }
+  .tag-amber { background: var(--amber-light); color: #92400E; }
+
+  .hospi-detail { display: none; }
+  .hospi-detail.visible { display: block; }
+
+  /* INFO CARDS GRID */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .info-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 18px; text-align: center; transition: all 0.15s; }
+  .info-card:hover { border-color: var(--blue-accent); background: var(--blue-light); }
+  .info-card .icon { font-size: 26px; margin-bottom: 8px; }
+  .info-card .label { font-weight: 600; font-size: 13px; color: var(--blue-deep); margin-bottom: 3px; }
+  .info-card .desc { font-size: 12px; color: var(--gray-600); }
+
+  .reassurance-box { background: var(--teal-light); border: 1px solid #99D4CE; border-radius: var(--radius-sm); padding: 14px 18px; display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; }
+  .reassurance-box p { font-size: 14px; color: #0D6B62; line-height: 1.5; }
+
+  /* PRE-ADMISSION */
+  .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 580px) { .choice-grid { grid-template-columns: 1fr; } }
+  .choice-card { border: 2px solid var(--gray-200); border-radius: var(--radius); padding: 22px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+  .choice-card:hover { border-color: var(--blue-mid); box-shadow: var(--shadow); }
+  .choice-card.selected { border-color: var(--blue-mid); background: var(--blue-light); }
+  .choice-card.selected::after { content: '✓'; position: absolute; top: 12px; right: 14px; width: 22px; height: 22px; background: var(--blue-mid); color: white; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .choice-icon { font-size: 28px; }
+  .choice-title { font-size: 16px; font-weight: 700; color: var(--blue-deep); }
+  .choice-desc { font-size: 13px; color: var(--gray-600); }
+
+  .info-panel { background: var(--blue-light); border: 1px solid #B8D4EF; border-radius: var(--radius-sm); padding: 16px 18px; margin-top: 14px; display: none; }
+  .info-panel.visible { display: block; }
+  .info-panel h4 { font-size: 14px; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; }
+  .info-panel ul { list-style: none; }
+  .info-panel ul li { font-size: 14px; color: var(--gray-800); padding: 3px 0 3px 18px; position: relative; }
+  .info-panel ul li::before { content: '→'; position: absolute; left: 0; color: var(--blue-accent); }
+
+  .situation-header { font-size: 15px; font-weight: 700; color: var(--blue-deep); margin: 24px 0 10px; }
+  .situation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  .sit-card { border: 2px solid var(--gray-200); border-radius: var(--radius-sm); padding: 14px; cursor: pointer; transition: all 0.2s; text-align: center; }
+  .sit-card:hover { border-color: var(--blue-accent); }
+  .sit-card.selected { border-color: var(--blue-mid); background: var(--blue-light); }
+  .sit-card .icon { font-size: 20px; margin-bottom: 6px; }
+  .sit-card .label { font-size: 12px; font-weight: 600; color: var(--gray-800); }
+
+  /* TIMELINE J-1 / JOUR J */
+  .timeline { position: relative; }
+  .timeline-day { margin-bottom: 32px; }
+  .day-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .day-badge { background: var(--blue-deep); color: white; border-radius: 50px; padding: 6px 18px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .day-badge.j1 { background: var(--amber); }
+  .day-badge.jour-j { background: var(--blue-mid); }
+  .day-divider { flex: 1; height: 1px; background: var(--gray-200); }
+  .day-subtitle { font-size: 13px; color: var(--gray-400); white-space: nowrap; }
+
+  .timeline-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .timeline-blocks { grid-template-columns: 1fr; } }
+
+  .tl-block { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 16px; }
+  .tl-block.docs { border-left: 3px solid var(--blue-mid); }
+  .tl-block.consignes { border-left: 3px solid var(--amber); }
+  .tl-block.sms { border-left: 3px solid var(--teal); grid-column: 1 / -1; background: var(--teal-light); border: 1px solid #99D4CE; border-left: 3px solid var(--teal); }
+  .tl-block h4 { font-size: 13px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .tl-block ul { list-style: none; }
+  .tl-block ul li { font-size: 13px; color: var(--gray-800); padding: 4px 0 4px 16px; position: relative; border-bottom: 1px solid var(--gray-200); }
+  .tl-block ul li:last-child { border-bottom: none; }
+  .tl-block ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; font-size: 11px; }
+  .tl-block p { font-size: 13px; color: #0D6B62; line-height: 1.6; }
+
+  .shower-box { background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 10px; grid-column: 1 / -1; }
+  .shower-box h5 { font-size: 12px; font-weight: 700; color: #0369A1; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .shower-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+  .shower-step { background: white; border: 1px solid #BAE6FD; border-radius: 50px; padding: 4px 12px; font-size: 12px; color: #0369A1; }
+
+  /* SEJOUR TABS */
+  .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--gray-200); margin-bottom: 20px; flex-wrap: wrap; }
+  .tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--gray-600); cursor: pointer; border: none; background: none; border-bottom: 3px solid transparent; margin-bottom: -2px; border-radius: 6px 6px 0 0; transition: all 0.15s; }
+  .tab:hover { background: var(--gray-50); color: var(--blue-mid); }
+  .tab.active { color: var(--blue-mid); border-bottom-color: var(--blue-mid); background: var(--blue-light); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .tab-content p { font-size: 14px; color: var(--gray-600); margin-bottom: 10px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tag { background: var(--gray-100); color: var(--gray-800); border-radius: 50px; padding: 5px 12px; font-size: 12px; }
+
+  /* CHECKLIST */
+  .cl-section { margin-bottom: 24px; }
+  .cl-section-title { font-size: 14px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 12px; background: var(--gray-100); border-radius: var(--radius-sm); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .cl-day-label { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 50px; margin-left: auto; }
+  .cl-day-label.j1 { background: var(--amber-light); color: #92400E; }
+  .cl-day-label.jj { background: var(--blue-light); color: var(--blue-deep); }
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .checklist li { display: flex; align-items: center; gap: 12px; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px 14px; cursor: pointer; transition: all 0.15s; font-size: 14px; }
+  .checklist li:hover { border-color: var(--blue-accent); background: var(--blue-light); }
+  .checklist li.checked { background: var(--green-light); border-color: #86EFAC; }
+  .checklist li.hidden-item { display: none; }
+  .check-box { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--gray-400); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.15s; font-size: 11px; font-weight: 700; }
+  .checklist li.checked .check-box { background: var(--green); border-color: var(--green); color: white; }
+
+  .livret-box { background: var(--amber-light); border: 1px solid #FCD34D; border-radius: var(--radius-sm); padding: 16px 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 14px; }
+  .livret-box .lb-text { flex: 1; }
+  .livret-box .lb-text strong { font-size: 14px; color: #92400E; display: block; margin-bottom: 3px; }
+  .livret-box .lb-text span { font-size: 13px; color: #B45309; }
+  .livret-btn { background: var(--amber); color: white; border: none; border-radius: var(--radius-sm); padding: 10px 18px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s; text-decoration: none; display: inline-block; }
+  .livret-btn:hover { background: #B45309; }
+
+  .cl-progress-wrap { background: var(--gray-200); border-radius: 50px; height: 5px; margin: 16px 0 6px; overflow: hidden; }
+  .cl-progress-bar { height: 5px; background: var(--green); border-radius: 50px; transition: width 0.3s; }
+  .cl-count { font-size: 12px; color: var(--gray-400); text-align: right; margin-bottom: 16px; }
+  .dl-btn { width: 100%; background: var(--blue-mid); color: white; border: none; border-radius: var(--radius-sm); padding: 14px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.15s; }
+  .dl-btn:hover { background: var(--blue-deep); }
+
+  /* FAST MODE */
+  .fast-summary { display: none; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .fast-summary.visible { display: grid; }
+  .fast-card { background: white; border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit; display: block; }
+  .fast-card:hover { border-color: var(--blue-mid); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .fast-card .fc-icon { font-size: 22px; margin-bottom: 8px; }
+  .fast-card .fc-title { font-size: 13px; font-weight: 700; color: var(--blue-deep); margin-bottom: 3px; }
+  .fast-card .fc-desc { font-size: 12px; color: var(--gray-600); }
+
+  .guided-panel { background: var(--amber-light); border: 1px solid #FCD34D; border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #92400E; }
+  .guided-panel.hidden { display: none; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .section-card { animation: fadeIn 0.3s ease both; }
+  .section-card:nth-child(2) { animation-delay: 0.05s; }
+  .section-card:nth-child(3) { animation-delay: 0.1s; }
+  .section-card:nth-child(4) { animation-delay: 0.15s; }
+  .section-card:nth-child(5) { animation-delay: 0.2s; }
+
+  @media (max-width: 768px) {
+    .nav-inner { padding: 0 16px; }
+    .hero { padding: 36px 16px 44px; }
+    .main { padding: 20px 16px 60px; }
+    .section-header { padding: 18px 18px 14px; }
+    .section-body { padding: 18px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="logo-badge">CSH</div>
+      <div>
+        <span>Clinique Saint-Hilaire</span>
+        <small>Rouen — Normandie</small>
+      </div>
+    </a>
+    <a class="nav-cta" href="#type-hospi">Préparer ma venue →</a>
+  </div>
+</nav>
+
+<div class="mode-bar">
+  <span>Mode d'affichage :</span>
+  <div class="mode-toggle">
+    <button class="mode-btn active" onclick="setMode('guided')" id="btn-guided">🧓 Guidé</button>
+    <button class="mode-btn" onclick="setMode('fast')" id="btn-fast">📱 Rapide</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-badge">🏥 Clinique Saint-Hilaire — Rouen</div>
+  <h1>Préparez votre venue sereinement</h1>
+  <p>Tout ce qu'il faut savoir avant votre intervention. Nous vous guidons étape par étape.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="scrollTo('type-hospi')">Commencer ma préparation</button>
+    <button class="btn-secondary" onclick="scrollTo('checklist')">Accéder à ma checklist</button>
+  </div>
+</div>
+
+<div class="stepper-bar">
+  <div class="stepper">
+    <div class="step active" onclick="scrollTo('type-hospi')"><div class="step-num">1</div> Mon hospitalisation</div>
+    <div class="step" onclick="scrollTo('admission')"><div class="step-num">2</div> Pré-admission</div>
+    <div class="step" onclick="scrollTo('preparation')"><div class="step-num">3</div> Préparation</div>
+    <div class="step" onclick="scrollTo('sejour')"><div class="step-num">4</div> Mon séjour</div>
+    <div class="step" onclick="scrollTo('checklist')"><div class="step-num">5</div> Checklist</div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="guided-panel" id="guided-banner">
+    🧓 <div><strong>Mode guidé activé.</strong> Suivez l'ordre des blocs de haut en bas — vous ne pouvez rien oublier.</div>
+  </div>
+  <div class="fast-summary" id="fast-summary">
+    <a class="fast-card" href="#type-hospi"><div class="fc-icon">🏥</div><div class="fc-title">Type d'hospitalisation</div><div class="fc-desc">Ambulatoire ou complète ?</div></a>
+    <a class="fast-card" href="#admission"><div class="fc-icon">📋</div><div class="fc-title">Pré-admission</div><div class="fc-desc">En ligne ou à l'accueil</div></a>
+    <a class="fast-card" href="#preparation"><div class="fc-icon">📅</div><div class="fc-title">J-1 / Jour J</div><div class="fc-desc">Documents et consignes</div></a>
+    <a class="fast-card" href="#sejour"><div class="fc-icon">🛏️</div><div class="fc-title">Votre séjour</div><div class="fc-desc">Hébergement, repas, sortie</div></a>
+    <a class="fast-card" href="#checklist"><div class="fc-icon">✅</div><div class="fc-title">Checklist personnalisée</div><div class="fc-desc">À télécharger</div></a>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="main-progress" style="width:0%"></div></div>
+
+  <!-- BLOC 1 : TYPE D'HOSPITALISATION -->
+  <div class="section-card" id="type-hospi">
+    <div class="section-header">
+      <div class="section-icon blue">🏥</div>
+      <div>
+        <div class="section-title">Quel type d'hospitalisation ?</div>
+        <div class="section-subtitle">Sélectionnez votre situation pour personnaliser votre parcours</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="type-grid">
+        <div class="type-card selected" id="type-ambul" onclick="selectType('ambul')">
+          <div class="type-card-icon">🌅</div>
+          <div class="type-card-title">Hospitalisation ambulatoire</div>
+          <div class="type-card-desc">Vous arrivez le matin et rentrez chez vous le soir même. Pas de nuit à la clinique.</div>
+          <span class="type-card-tag tag-blue">⏱ Même journée</span>
+        </div>
+        <div class="type-card" id="type-complete" onclick="selectType('complete')">
+          <div class="type-card-icon">🌙</div>
+          <div class="type-card-title">Hospitalisation complète</div>
+          <div class="type-card-desc">Vous restez une ou plusieurs nuits à la clinique pour une surveillance renforcée.</div>
+          <span class="type-card-tag tag-amber">🛏️ Nuit(s) sur place</span>
+        </div>
+      </div>
+
+      <!-- Détail ambulatoire -->
+      <div class="hospi-detail visible" id="detail-ambul">
+        <div class="info-grid">
+          <div class="info-card"><div class="icon">🕐</div><div class="label">Même journée</div><div class="desc">Arrivée le matin, retour le soir</div></div>
+          <div class="info-card"><div class="icon">🩺</div><div class="label">Suivi complet</div><div class="desc">Équipe soignante présente toute la journée</div></div>
+          <div class="info-card"><div class="icon">📋</div><div class="label">Préparation simple</div><div class="desc">Quelques documents et consignes</div></div>
+          <div class="info-card"><div class="icon">🚗</div><div class="label">Accompagnateur</div><div class="desc">Prévoir quelqu'un pour le retour</div></div>
+        </div>
+        <div class="reassurance-box">
+          <div style="font-size:18px;flex-shrink:0">🛡️</div>
+          <p><strong>Vous êtes entre de bonnes mains.</strong> La chirurgie ambulatoire est une pratique maîtrisée et sécurisée. Notre équipe vous accompagne de votre arrivée à votre retour à domicile. En cas de doute : <strong>02 35 XX XX XX</strong></p>
+        </div>
+      </div>
+
+      <!-- Détail hospitalisation complète -->
+      <div class="hospi-detail" id="detail-complete">
+        <div class="info-grid">
+          <div class="info-card"><div class="icon">🌙</div><div class="label">Une ou plusieurs nuits</div><div class="desc">Selon la nature de l'intervention</div></div>
+          <div class="info-card"><div class="icon">🛏️</div><div class="label">Chambre individuelle</div><div class="desc">Confortable, avec TV et WiFi</div></div>
+          <div class="info-card"><div class="icon">🍽️</div><div class="label">Repas fournis</div><div class="desc">Petit-déjeuner, déjeuner, dîner</div></div>
+          <div class="info-card"><div class="icon">👥</div><div class="label">Visites autorisées</div><div class="desc">14h – 19h tous les jours</div></div>
+        </div>
+        <div class="reassurance-box">
+          <div style="font-size:18px;flex-shrink:0">🛡️</div>
+          <p><strong>Vous serez entouré(e) et suivi(e) 24h/24.</strong> Nos équipes soignantes assurent une surveillance continue. Votre confort et votre sécurité sont notre priorité. Questions : <strong>02 35 XX XX XX</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOC 2 : PRE-ADMISSION -->
+  <div class="section-card" id="admission">
+    <div class="section-header">
+      <div class="section-icon teal">📋</div>
+      <div>
+        <div class="section-title">Pré-admission : comment vous inscrire ?</div>
+        <div class="section-subtitle">Choisissez la modalité qui vous convient, puis votre situation</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="choice-grid">
+        <div class="choice-card" id="choice-yooli" onclick="selectChoice('yooli')">
+          <div class="choice-icon">💻</div>
+          <div class="choice-title">En ligne via Yooli</div>
+          <div class="choice-desc">Complétez votre dossier depuis chez vous, à votre rythme</div>
+          <span class="type-card-tag tag-blue">✓ Disponible 24h/24</span>
+        </div>
+        <div class="choice-card" id="choice-accueil" onclick="selectChoice('accueil')">
+          <div class="choice-icon">🏥</div>
+          <div class="choice-title">À l'accueil de la clinique</div>
+          <div class="choice-desc">Venez sur place avec vos documents, on s'occupe de tout</div>
+          <span class="type-card-tag tag-amber">Lun–Ven 8h–18h</span>
+        </div>
+      </div>
+      <div class="info-panel" id="panel-yooli">
+        <h4>🔗 Comment accéder à Yooli</h4>
+        <ul>
+          <li>Rendez-vous sur <strong>portail-yooli.fr</strong></li>
+          <li>Créez votre compte avec votre adresse email</li>
+          <li>Renseignez vos informations médicales et administratives</li>
+          <li>Déposez vos documents scannés (carte vitale, mutuelle, ordonnance)</li>
+          <li>Vous recevrez une confirmation par email dans les 24h</li>
+        </ul>
+      </div>
+      <div class="info-panel" id="panel-accueil">
+        <h4>📍 Informations pratiques accueil</h4>
+        <ul>
+          <li>Accueil administratif : Lundi–Vendredi de 8h à 18h</li>
+          <li>Adresse : 2 avenue de l'Yser, 76000 Rouen</li>
+          <li>Parking gratuit 30 min pour démarches administratives</li>
+          <li>Apportez vos documents originaux (pièce d'identité, carte vitale, mutuelle)</li>
+        </ul>
+      </div>
+
+      <div class="situation-header">Votre situation personnelle</div>
+      <div class="situation-grid">
+        <div class="sit-card selected" id="sit-standard" onclick="selectSituation('standard')"><div class="icon">👤</div><div class="label">Situation standard</div></div>
+        <div class="sit-card" id="sit-mineur" onclick="selectSituation('mineur')"><div class="icon">🧒</div><div class="label">Patient mineur</div></div>
+        <div class="sit-card" id="sit-tutelle" onclick="selectSituation('tutelle')"><div class="icon">⚖️</div><div class="label">Sous tutelle</div></div>
+        <div class="sit-card" id="sit-secu" onclick="selectSituation('secu')"><div class="icon">🆘</div><div class="label">Sans couverture sociale</div></div>
+        <div class="sit-card" id="sit-etranger" onclick="selectSituation('etranger')"><div class="icon">🌍</div><div class="label">Non résident en France</div></div>
+      </div>
+
+      <div class="info-panel visible" id="panel-standard">
+        <h4>📄 Documents à préparer</h4>
+        <ul>
+          <li>Pièce d'identité (carte nationale ou passeport)</li>
+          <li>Carte Vitale + attestation de droits à jour</li>
+          <li>Carte de mutuelle / complémentaire santé</li>
+          <li>Ordonnance de l'intervention ou courrier du médecin</li>
+          <li>Résultats des examens pré-opératoires</li>
+          <li>Consentements signés (chirurgien et anesthésiste)</li>
+        </ul>
+      </div>
+      <div class="info-panel" id="panel-mineur">
+        <h4>🧒 Admission des mineurs — documents supplémentaires</h4>
+        <ul>
+          <li>Pièce d'identité à jour du mineur ET des deux parents</li>
+          <li>Livret de famille</li>
+          <li>Jugement de divorce si autorité parentale réduite à un seul parent</li>
+          <li>Autorisation d'hospitaliser/d'opérer signée par les 2 parents</li>
+          <li>Carnet de santé de l'enfant</li>
+          <li>Un parent ou représentant légal doit être présent lors de l'admission</li>
+        </ul>
+      </div>
+      <div class="info-panel" id="panel-tutelle">
+        <h4>⚖️ Admission sous tutelle — documents supplémentaires</h4>
+        <ul>
+          <li>Jugement de tutelle ou curatelle (document officiel)</li>
+          <li>Pièce d'identité du tuteur ou curateur</li>
+          <li>Autorisation d'hospitaliser/d'opérer signée par le tuteur</li>
+          <li>Coordonnées complètes du représentant légal</li>
+        </ul>
+      </div>
+      <div class="info-panel" id="panel-secu">
+        <h4>🆘 Sans couverture sociale — démarches</h4>
+        <ul>
+          <li>Contactez le service social de la clinique au préalable</li>
+          <li>Renseignez-vous sur l'Aide Médicale d'État (AME) si éligible</li>
+          <li>Un devis estimatif vous sera remis avant l'intervention</li>
+          <li>Un accompagnateur social peut vous aider dans vos démarches</li>
+        </ul>
+      </div>
+      <div class="info-panel" id="panel-etranger">
+        <h4>🌍 Non-résidents français — documents requis</h4>
+        <ul>
+          <li>Passeport en cours de validité</li>
+          <li>Attestation d'assurance internationale ou carte européenne d'assurance maladie</li>
+          <li>Formulaire E112 ou S2 (si pays UE)</li>
+          <li>Un acompte peut être demandé avant l'intervention</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOC 3 : PRÉPARATION CHRONOLOGIQUE -->
+  <div class="section-card" id="preparation">
+    <div class="section-header">
+      <div class="section-icon amber">📅</div>
+      <div>
+        <div class="section-title">Préparation : J-1 et Jour J</div>
+        <div class="section-subtitle">Documents à préparer et consignes à respecter, dans l'ordre chronologique</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="timeline">
+
+        <!-- J-1 -->
+        <div class="timeline-day">
+          <div class="day-header">
+            <div class="day-badge j1">📅 La veille — J-1</div>
+            <div class="day-divider"></div>
+            <div class="day-subtitle">Préparez tout ce soir</div>
+          </div>
+
+          <div class="tl-block sms">
+            <div style="font-size:18px;margin-bottom:8px">📱</div>
+            <p><strong>Dans les 48h précédant votre entrée</strong>, vous recevrez un SMS ou notre équipe vous appellera pour vous confirmer l'horaire d'admission auquel vous serez attendu(e). En cas d'annulation ou de modification de votre état de santé, contactez le secrétariat de votre praticien.</p>
+          </div>
+
+          <div class="timeline-blocks" style="margin-top:12px">
+            <div class="tl-block docs">
+              <h4>📄 Documents à rassembler</h4>
+              <ul>
+                <li>Pièce d'identité (carte nationale, passeport)</li>
+                <li>Carte Vitale</li>
+                <li>Carte de mutuelle</li>
+                <li>Résultats examens demandés (bilan sanguin, radio…)</li>
+                <li>Carte de groupe sanguin</li>
+                <li>Consentements signés (chirurgien + anesthésiste)</li>
+                <li>Ordonnances de vos traitements en cours</li>
+              </ul>
+            </div>
+            <div class="tl-block consignes">
+              <h4>⚠️ Consignes à respecter</h4>
+              <ul>
+                <li>Couper les ongles (mains et pieds)</li>
+                <li>Retirer le vernis à ongles (mains et pieds)</li>
+                <li>Retirer bijoux, bracelets (y compris en tissu) et piercings</li>
+                <li>Préparer vos effets personnels (serviettes, trousse de toilette, lunettes…)</li>
+                <li>Prendre votre douche préopératoire le soir (voir protocole)</li>
+                <li>Dormir dans un lit propre avec une tenue propre</li>
+              </ul>
+            </div>
+            <div class="shower-box">
+              <h5>🚿 Protocole douche préopératoire (à faire la veille au soir ET le matin)</h5>
+              <div class="shower-steps">
+                <span class="shower-step">1. Se brosser les dents</span>
+                <span class="shower-step">2. Laver les cheveux</span>
+                <span class="shower-step">3. Visage</span>
+                <span class="shower-step">4. Cou</span>
+                <span class="shower-step">5. Bras &amp; mains (insister sous les ongles)</span>
+                <span class="shower-step">6. Aisselles</span>
+                <span class="shower-step">7. Tronc &amp; nombril</span>
+                <span class="shower-step">8. Jambes &amp; pieds (entre les orteils)</span>
+                <span class="shower-step">9. Région génitale</span>
+                <span class="shower-step">10. Se rincer &amp; sécher avec serviette propre</span>
+              </div>
+              <p style="font-size:12px;color:#0369A1;margin-top:8px;">⚠️ Répétez la douche complète le matin de l'intervention. Mettez une tenue propre après chaque douche.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- JOUR J -->
+        <div class="timeline-day">
+          <div class="day-header">
+            <div class="day-badge jour-j">🏥 Le jour de l'intervention — Jour J</div>
+            <div class="day-divider"></div>
+            <div class="day-subtitle">À votre arrivée</div>
+          </div>
+          <div class="timeline-blocks">
+            <div class="tl-block docs">
+              <h4>🎒 Ce que vous apportez</h4>
+              <ul>
+                <li>Votre dossier complet préparé la veille</li>
+                <li>Vos médicaments habituels (avec ordonnance)</li>
+                <li>Lunettes ou prothèse auditive si besoin</li>
+                <li>Une tenue confortable propre pour repartir</li>
+              </ul>
+            </div>
+            <div class="tl-block consignes">
+              <h4>🚫 Consignes absolues</h4>
+              <ul>
+                <li>Être à jeun (ni manger, ni boire, ni fumer) depuis minuit ou selon prescription</li>
+                <li>Pas de maquillage</li>
+                <li>Pas de bijoux ni de montre</li>
+                <li>Pas de lentilles de contact</li>
+                <li>Venir accompagné(e) — retour seul interdit</li>
+              </ul>
+            </div>
+            <div class="tl-block" style="grid-column: 1 / -1; border-left: 3px solid var(--green); background: var(--green-light);">
+              <h4 style="color: #166534;">🚗 Votre retour à domicile</h4>
+              <p style="color: #166534;">Vous ne pouvez pas repartir seul(e). Prévoyez un proche pour vous raccompagner. Il ne vous sera pas possible de rentrer en taxi, en transport en commun ou de conduire vous-même.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOC 4 : SÉJOUR -->
+  <div class="section-card" id="sejour">
+    <div class="section-header">
+      <div class="section-icon blue">🏨</div>
+      <div>
+        <div class="section-title">Votre séjour en pratique</div>
+        <div class="section-subtitle">Hébergement, restauration, visites et conditions de sortie</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('hebergement', this)">🛏️ Hébergement</button>
+        <button class="tab" onclick="showTab('restauration', this)">🍽️ Restauration</button>
+        <button class="tab" onclick="showTab('visites', this)">👥 Visites</button>
+        <button class="tab" onclick="showTab('sortie', this)">🚪 Sortie</button>
+      </div>
+      <div class="tab-content active" id="tab-hebergement">
+        <p>Vous serez accueilli(e) dans une chambre individuelle confortable, équipée d'un appel infirmier, d'une télévision et d'un accès WiFi gratuit.</p>
+        <p><strong>À prévoir :</strong> chemise de nuit ou pyjama, affaires de toilette, lunettes ou lentilles de contact.</p>
+        <div class="tag-row"><span class="tag">📶 WiFi gratuit</span><span class="tag">📺 Télévision</span><span class="tag">🔔 Appel infirmier</span><span class="tag">🧴 Salle de bain privée</span></div>
+      </div>
+      <div class="tab-content" id="tab-restauration">
+        <p>Un repas léger vous sera proposé selon les recommandations médicales. En ambulatoire, vous êtes généralement à jeun à votre arrivée.</p>
+        <p><strong>Important :</strong> Ne mangez pas et ne buvez pas 6h avant votre intervention, sauf indication contraire de l'anesthésiste.</p>
+        <div class="tag-row"><span class="tag">⏰ Jeûne avant l'intervention</span><span class="tag">🥗 Repas léger après</span><span class="tag">💧 Eau selon prescription</span></div>
+      </div>
+      <div class="tab-content" id="tab-visites">
+        <p>En ambulatoire, les visites sont possibles mais limitées. Un seul visiteur à la fois en salle de réveil.</p>
+        <p><strong>Horaires :</strong> 14h–19h tous les jours. Nous vous conseillons de limiter les visites les premiers jours.</p>
+        <div class="tag-row"><span class="tag">🕑 14h–19h</span><span class="tag">👤 1 visiteur salle réveil</span><span class="tag">🚗 Accompagnateur pour retour</span></div>
+      </div>
+      <div class="tab-content" id="tab-sortie">
+        <p>La sortie est décidée par le médecin anesthésiste après évaluation. Elle intervient généralement dans l'après-midi pour une ambulatoire.</p>
+        <p><strong>Conditions :</strong> Vous devez être accompagné(e) — vous ne pouvez pas repartir seul(e), ni en taxi, ni en transport en commun.</p>
+        <div class="tag-row"><span class="tag">👨‍⚕️ Accord médecin requis</span><span class="tag">🚗 Accompagnateur obligatoire</span><span class="tag">📄 Ordonnances remises</span><span class="tag">📞 Appel de suivi J+1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOC 5 : CHECKLIST -->
+  <div class="section-card" id="checklist">
+    <div class="section-header">
+      <div class="section-icon green">✅</div>
+      <div>
+        <div class="section-title">Votre checklist personnalisée</div>
+        <div class="section-subtitle">Selon votre profil — cochez chaque élément au fur et à mesure</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- Livret accueil -->
+      <div class="livret-box">
+        <div style="font-size:28px">📖</div>
+        <div class="lb-text">
+          <strong>Livret d'accueil de la Clinique Saint-Hilaire</strong>
+          <span>Toutes les informations pratiques sur votre séjour — à lire avant votre arrivée</span>
+        </div>
+        <a class="livret-btn" href="https://www.clinique-sainthilaire.fr/doc/LIVRET-DACCUEIL-LV22-FEVRIER-2026.pdf" target="_blank">⬇️ Télécharger</a>
+      </div>
+
+      <!-- PARTIE 1 : DOCUMENTS -->
+      <div class="cl-section">
+        <div class="cl-section-title">
+          📄 Partie 1 — Documents à préparer
+        </div>
+        <ul class="checklist" id="cl-docs">
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>🪪 Pièce d'identité (carte nationale ou passeport)</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>💳 Carte Vitale + attestation de droits à jour</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>🏥 Carte de mutuelle ou complémentaire santé</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>📄 Courrier du médecin ou ordonnance de l'intervention</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>🩺 Résultats de la consultation anesthésiste</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>🔬 Résultats bilan sanguin, radiologie (si demandés)</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>💊 Ordonnances de vos traitements en cours</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')"><div class="check-box"></div><span>✍️ Consentements signés (chirurgien + anesthésiste)</span></li>
+          <!-- Items mineurs (cachés par défaut) -->
+          <li onclick="toggleCheck(this, 'cl-docs')" class="hidden-item mineur-item"><div class="check-box"></div><span>👨‍👩‍👦 Pièce d'identité des deux parents</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')" class="hidden-item mineur-item"><div class="check-box"></div><span>📗 Livret de famille</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')" class="hidden-item mineur-item"><div class="check-box"></div><span>🏥 Autorisation d'hospitalisation signée par les 2 parents</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')" class="hidden-item mineur-item"><div class="check-box"></div><span>📓 Carnet de santé de l'enfant</span></li>
+          <!-- Items tutelle (cachés par défaut) -->
+          <li onclick="toggleCheck(this, 'cl-docs')" class="hidden-item tutelle-item"><div class="check-box"></div><span>⚖️ Jugement de tutelle ou curatelle (document officiel)</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')" class="hidden-item tutelle-item"><div class="check-box"></div><span>🪪 Pièce d'identité du tuteur ou curateur</span></li>
+          <li onclick="toggleCheck(this, 'cl-docs')" class="hidden-item tutelle-item"><div class="check-box"></div><span>✍️ Autorisation d'hospitalisation signée par le tuteur</span></li>
+        </ul>
+      </div>
+
+      <!-- PARTIE 2 : CONSIGNES -->
+      <div class="cl-section">
+        <div class="cl-section-title">
+          ⚠️ Partie 2 — Consignes à respecter
+          <span class="cl-day-label j1">La veille — J-1</span>
+        </div>
+        <ul class="checklist" id="cl-j1">
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>🚿 Prendre une douche préopératoire (protocol complet — voir bloc Préparation)</span></li>
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>👕 Mettre une tenue propre après la douche</span></li>
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>💅 Retirer le vernis à ongles (mains et pieds)</span></li>
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>💍 Retirer bijoux, bracelets (y compris en tissu) et piercings</span></li>
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>✂️ Couper les ongles (mains et pieds)</span></li>
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>🛌 Dormir dans un lit propre avec draps propres</span></li>
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>📱 Attendre le SMS ou l'appel de confirmation d'horaire</span></li>
+          <li onclick="toggleCheck(this, 'cl-j1')"><div class="check-box"></div><span>🎒 Préparer sa trousse (serviettes, gel douche, dentifrice, lunettes…)</span></li>
+        </ul>
+      </div>
+
+      <div class="cl-section">
+        <div class="cl-section-title">
+          🏥 Partie 2 (suite) — Le jour de l'intervention
+          <span class="cl-day-label jj">Jour J</span>
+        </div>
+        <ul class="checklist" id="cl-jj">
+          <li onclick="toggleCheck(this, 'cl-jj')"><div class="check-box"></div><span>🚿 Prendre une deuxième douche préopératoire le matin</span></li>
+          <li onclick="toggleCheck(this, 'cl-jj')"><div class="check-box"></div><span>👕 Mettre une tenue propre</span></li>
+          <li onclick="toggleCheck(this, 'cl-jj')"><div class="check-box"></div><span>🚫 Être à jeun : pas de nourriture, pas de boisson, pas de tabac</span></li>
+          <li onclick="toggleCheck(this, 'cl-jj')"><div class="check-box"></div><span>💄 Pas de maquillage</span></li>
+          <li onclick="toggleCheck(this, 'cl-jj')"><div class="check-box"></div><span>👓 Pas de lentilles de contact (prévoir les lunettes)</span></li>
+          <li onclick="toggleCheck(this, 'cl-jj')"><div class="check-box"></div><span>🚗 Vérifier la présence de l'accompagnateur pour le retour</span></li>
+          <li onclick="toggleCheck(this, 'cl-jj')"><div class="check-box"></div><span>🎒 Emporter son dossier complet préparé la veille</span></li>
+        </ul>
+      </div>
+
+      <div class="cl-progress-wrap"><div class="cl-progress-bar" id="cl-progress" style="width:0%"></div></div>
+      <div class="cl-count" id="cl-count">0 éléments validés</div>
+
+      <button class="dl-btn" onclick="downloadChecklist()">⬇️ Télécharger ma checklist personnalisée (PDF)</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var currentMode = 'guided';
+  var currentSituation = 'standard';
+
+  function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('btn-guided').classList.toggle('active', mode === 'guided');
+    document.getElementById('btn-fast').classList.toggle('active', mode === 'fast');
+    document.getElementById('guided-banner').classList.toggle('hidden', mode !== 'guided');
+    document.getElementById('fast-summary').classList.toggle('visible', mode === 'fast');
+  }
+
+  function selectType(id) {
+    ['ambul','complete'].forEach(function(x) {
+      document.getElementById('type-'+x).classList.remove('selected');
+      document.getElementById('detail-'+x).classList.remove('visible');
+    });
+    document.getElementById('type-'+id).classList.add('selected');
+    document.getElementById('detail-'+id).classList.add('visible');
+    updateProgress();
+  }
+
+  function selectChoice(id) {
+    ['yooli','accueil'].forEach(function(x) {
+      document.getElementById('choice-'+x).classList.remove('selected');
+      document.getElementById('panel-'+x).classList.remove('visible');
+    });
+    document.getElementById('choice-'+id).classList.add('selected');
+    document.getElementById('panel-'+id).classList.add('visible');
+    updateProgress();
+  }
+
+  var situations = ['standard','mineur','tutelle','secu','etranger'];
+  function selectSituation(id) {
+    currentSituation = id;
+    situations.forEach(function(s) {
+      document.getElementById('sit-'+s).classList.remove('selected');
+      document.getElementById('panel-'+s).classList.remove('visible');
+    });
+    document.getElementById('sit-'+id).classList.add('selected');
+    document.getElementById('panel-'+id).classList.add('visible');
+    updateChecklistForSituation(id);
+    updateProgress();
+  }
+
+  function updateChecklistForSituation(sit) {
+    // Reset all conditional items
+    document.querySelectorAll('.mineur-item, .tutelle-item').forEach(function(el) {
+      el.classList.add('hidden-item');
+    });
+    if (sit === 'mineur') {
+      document.querySelectorAll('.mineur-item').forEach(function(el) {
+        el.classList.remove('hidden-item');
+      });
+    } else if (sit === 'tutelle') {
+      document.querySelectorAll('.tutelle-item').forEach(function(el) {
+        el.classList.remove('hidden-item');
+      });
+    }
+    updateChecklistCount();
+  }
+
+  function showTab(id, el) {
+    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+    document.getElementById('tab-'+id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function toggleCheck(li, listId) {
+    li.classList.toggle('checked');
+    li.querySelector('.check-box').textContent = li.classList.contains('checked') ? '✓' : '';
+    updateChecklistCount();
+    updateProgress();
+  }
+
+  function updateChecklistCount() {
+    var total = document.querySelectorAll('.checklist li:not(.hidden-item)').length;
+    var done = document.querySelectorAll('.checklist li.checked:not(.hidden-item)').length;
+    var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('cl-progress').style.width = pct + '%';
+    document.getElementById('cl-count').textContent = done + ' / ' + total + ' éléments validés';
+  }
+
+  function updateProgress() {
+    var steps = 0;
+    if (document.querySelector('.type-card.selected')) steps++;
+    if (document.querySelector('.choice-card.selected')) steps++;
+    if (document.querySelector('.sit-card.selected')) steps++;
+    var done = document.querySelectorAll('.checklist li.checked:not(.hidden-item)').length;
+    if (done > 0) steps++;
+    var pct = Math.round((steps / 4) * 100);
+    document.getElementById('main-progress').style.width = pct + '%';
+  }
+
+  window.addEventListener('scroll', function() {
+    var ids = ['type-hospi','admission','preparation','sejour','checklist'];
+    var steps = document.querySelectorAll('.step');
+    ids.forEach(function(id, i) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.5 && rect.bottom > 0) {
+        steps.forEach(function(s, j) { s.classList.toggle('active', j === i); });
+      }
+    });
+  });
+
+  function scrollTo(id) { document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+  function downloadChecklist() { alert('📥 Dans le prototype final, cette action génèrerait un PDF personnalisé selon votre profil (' + currentSituation + '). Fonctionnalité à intégrer dans le livrable Figma.'); }
+
+  updateProgress();
+  updateChecklistCount();
+</script>
+</body>
+</html>
